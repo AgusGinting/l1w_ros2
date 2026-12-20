@@ -16,9 +16,11 @@
 
   <xacro:if value="$(arg use_sensors)">
 
-    <!-- Livox Mid-360: calibrated value from the robot's OTA calibration file. -->
+    <!-- Livox Mid-360 from the robot's OTA calibration (/ota/calibration_results.yaml):
+         imu_front_to_base (the IMU in base_link) composed with lidar_front_to_imu_front (the
+         LiDAR in the IMU frame). The vendor URDF has 0.210 0 0.165. -->
     <xacro:livox_mid360 parent="${prefix}base_link" name="${prefix}livox">
-      <origin xyz="0.13011 -0.02329 0.17598" rpy="0 0 0"/>
+      <origin xyz="0.20985 0 0.16952" rpy="0 0 0"/>
     </xacro:livox_mid360>
 
     <!-- RealSense D435i bottom screw: position from the mesh (+-5 mm). Orientation measured
@@ -32,10 +34,11 @@
       <origin xyz="0.250 0 0.096" rpy="-0.0322 0.3196 -0.0079"/>
     </xacro:realsense_d435i>
 
-    <!-- Built-in front camera (optical frame) from OTA calibration: optical z looks forward,
-         14 deg above the horizon (the calibrated rotation pointed it to -Y). -->
+    <!-- Built-in front camera (optical frame): camera_front_to_lidar_front of the OTA
+         calibration (the camera in the LiDAR frame) on top of the LiDAR above. Optical z looks
+         forward, 14.9 deg above the horizon. The vendor URDF has 0.256 0 0.018, 15 deg. -->
     <xacro:front_camera parent="${prefix}base_link" name="${prefix}front_camera">
-      <origin xyz="0.177209 -0.023265 0.030455" rpy="-1.325814 -0.00708 -1.56774"/>
+      <origin xyz="0.26072 -0.00367 0.01389" rpy="-1.311246 0.004059 -1.570092"/>
     </xacro:front_camera>
 
   </xacro:if>
