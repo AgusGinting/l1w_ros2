@@ -17,6 +17,7 @@ inline const std::unordered_map<std::string, zsibot::CmdCode> & command_map()
 
     {"stand_up", C::CMD_STAND_UP},
     {"sit_down", C::CMD_SIT_DOWN},
+    {"crawl", C::CMD_SIT_DOWN},  // what sit_down really does on the L1W: the crawl pose, motors on
     {"move_mode", C::CMD_MOVE_MODE},
     {"balance_stand_mode", C::CMD_BALANCE_STAND_MODE},
     {"lock_mode", C::CMD_LOCK_MODE},
