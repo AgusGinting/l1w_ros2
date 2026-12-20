@@ -29,6 +29,9 @@ def generate_launch_description():
             parameters=[{
                 'robot_description': robot_description,
                 'use_sim_time': LaunchConfiguration('use_sim_time'),
+                # The leg links are only drawn (RViz): at the default 20 Hz their 16 transforms
+                # were 90 % of /tf, which every TF listener on the robot has to deserialize.
+                'publish_frequency': 2.0,
             }],
         ),
     ])
