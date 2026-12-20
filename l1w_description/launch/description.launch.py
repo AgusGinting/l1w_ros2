@@ -31,7 +31,8 @@ def generate_launch_description():
                 'use_sim_time': LaunchConfiguration('use_sim_time'),
                 # The leg links are only drawn (RViz): at the default 20 Hz their 16 transforms
                 # were 90 % of /tf, which every TF listener on the robot has to deserialize.
-                'publish_frequency': 2.0,
+                # Not below 5 Hz: health takes a dynamic edge older than 0.5 s as late (tf:*).
+                'publish_frequency': 5.0,
             }],
         ),
     ])
