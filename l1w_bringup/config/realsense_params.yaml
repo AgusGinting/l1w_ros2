@@ -1,6 +1,6 @@
 camera_name: camera
 camera_namespace: camera
-enable_color: true
+enable_color: false # nothing reads it on the L1W (CAMERA=rtsp: the built-in front camera)
 rgb_camera.color_profile: 640x480x15
 # Depth for the obstacles below the LiDAR (Pashupati: lidar_sector_node depth.*), as a point
 # cloud on /camera/camera/depth/color/points: 640 x 480 at 15 fps (the D435i's own depth mode
