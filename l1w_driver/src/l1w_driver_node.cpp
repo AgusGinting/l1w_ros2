@@ -116,6 +116,7 @@ public:
     undock_settle_ = declare_parameter<double>("undock_settle", 3.0);
     undock_timeout_ = declare_parameter<double>("undock_timeout", 15.0);
     auto_control_right_ = declare_parameter<bool>("auto_control_right", true);
+    yield_to_roamer_ = declare_parameter<bool>("yield_to_roamer", true);
     control_retry_s_ = declare_parameter<double>("control_right_retry", 1.0);
 
     odom_frame_ = declare_parameter<std::string>("odom_frame", "odom");
@@ -476,6 +477,14 @@ private:
       return;
     }
     if (!auto_control_right_) {
+      return;
+    }
+    // The vendor's docking (ARC) drives in roamer and the robot stays there while it charges:
+    // after a reconnect or a restart, taking control would pull the robot off the dock.
+    if (yield_to_roamer_ && exec_->GetFunctionMode() == zsibot::FunctionMode::FM_ROAMER) {
+      RCLCPP_INFO_THROTTLE(
+        get_logger(), *get_clock(), 30000,
+        "roamer holds the robot (vendor docking): SDK control right not requested");
       return;
     }
     const double since = std::chrono::duration<double>(Clock::now() - last_right_req_).count();
@@ -971,6 +980,7 @@ private:
   StickMap sticks_;
   double cmd_timeout_{0.5};
   bool auto_control_right_{true};
+  bool yield_to_roamer_{true};
   double control_retry_s_{1.0};
   bool control_requested_{false};
   bool control_confirmed_{false};

@@ -45,6 +45,7 @@
     # ROLE_SDK commands are ignored until the robot reports function_mode=sdk
     auto_control_right: true    # request CMD_SDK_CONTROL_RIGHT on connect until confirmed
     control_right_retry: 1.0    # s between requests while unconfirmed
+    yield_to_roamer: true       # no automatic request while roamer (vendor docking) holds the robot
 
     odom_frame: "odom"
     base_frame: "base_link"
