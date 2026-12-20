@@ -237,7 +237,13 @@ private:
       exec_->SetRemote(kZeroSticks, kNoButtons);
       std::this_thread::sleep_for(std::chrono::milliseconds(100));  // let the send thread flush
       if (release_to_remote_) {
-        if (link_ok()) {
+        if (link_ok() && !has_sdk_control()) {
+          // Not ours to give: the vendor docking (roamer) charging on the dock lost the robot
+          // to the remote here and failed (CHARGING_FAILURE) at every stack restart.
+          RCLCPP_INFO(
+            get_logger(), "shutdown: zero sent, control left to %s",
+            function_mode_name(exec_->GetFunctionMode()));
+        } else if (link_ok()) {
           // best effort: one request, not confirmed (the robot answers in its function_mode)
           exec_->SetCmd(zsibot::CmdCode::CMD_REMOTE_CONTROL_RIGHT);
           std::this_thread::sleep_for(std::chrono::milliseconds(100));
